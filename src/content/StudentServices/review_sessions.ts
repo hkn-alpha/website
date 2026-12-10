@@ -608,6 +608,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     time: "12/10, " + timeslots["A"],
     location: rooms[1],
     slidesLink: "https://docs.google.com/presentation/d/1bo8bFXbbv30zet_VfbXrr5-X-K6q3nx1/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    scribblesLink: "https://drive.google.com/file/d/1y501hqoegt_HRrx6vpeTuSiXcR0ZvYYC/view?usp=sharing"
     // keyLink: "https://drive.google.com/file/d/1QzVROQYCScq4iViyzFV04EmFAuwG1-SU/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1xTY4le91bkBRWV7LFNYT1AjVmUnCTytD/view?usp=sharing",
     // recordingLink: "https://mediaspace.illinois.edu/media/t/1_ixq4mqse"
