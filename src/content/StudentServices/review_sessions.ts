@@ -611,7 +611,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     scribblesLink: "https://drive.google.com/file/d/1y501hqoegt_HRrx6vpeTuSiXcR0ZvYYC/view?usp=sharing"
     // keyLink: "https://drive.google.com/file/d/1QzVROQYCScq4iViyzFV04EmFAuwG1-SU/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1xTY4le91bkBRWV7LFNYT1AjVmUnCTytD/view?usp=sharing",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_ixq4mqse"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_w1p0tvbv"
   },
   {
     course: "ECE 329",
@@ -644,10 +644,10 @@ export const until: Record<1 | 2 | 3, Date> = {
     time: "12/10, " + timeslots["B"],
     location: rooms[1],
     slidesLink: "https://docs.google.com/presentation/d/12SoLcya143x_Y1W_wf9Z8ilPqzHQyW26/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
-    //scribblesLink: "https://drive.google.com/file/d/1jc9KEC80l6BPhyGPvFn4RzKcVfM1IAsq/view?usp=sharing",
+    scribblesLink: "https://drive.google.com/file/d/17l2iGIyggiIjet4ADCM8FgZ6KJoO8aJM/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1rIH525Xakr1k7IbjlBj76D0eJ8Fdf8pS/view?usp=drive_link",
     // keyLink: "https://drive.google.com/file/d/1vTX3C6JHfh1NDaruQ4NC4uLtEMW_M0nN/view?usp=drive_link",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_wcxw59bc"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_zfwk3u90"
   },
   {
     course: "ECE 342",
