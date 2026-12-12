@@ -619,10 +619,10 @@ export const until: Record<1 | 2 | 3, Date> = {
     // location: "TBD",
     time: "12/12, " + timeslots["B"],
     location: rooms[1],
-    // slidesLink: "https://docs.google.com/presentation/d/1nrtKEFwBPjhpfjUEEPejwtauuYUpA_sH/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    slidesLink: "https://docs.google.com/presentation/d/1nrtKEFwBPjhpfjUEEPejwtauuYUpA_sH/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
     // scribblesLink: "https://drive.google.com/file/d/1WTxqSeqcOljO_PeODv9D5EBzrWo1xN8X/view?usp=sharing",
-    // worksheetLink: "https://drive.google.com/file/d/1zEiGkf5R8PgvhyFDZEVDTlZclV4PGK0R/view?usp=sharing",
-    // keyLink: "https://drive.google.com/file/d/1Hkviz9tcwYBYYoz6zHQurRKbcboHDHaG/view?usp=sharing",
+    worksheetLink: "https://drive.google.com/file/d/16v5xZSu7Gl35qUxgwXZFvZC9D0vsJcBo/view?usp=sharing",
+    keyLink: "https://drive.google.com/file/d/1GkTjW6vzL9BjKFUmUn7t7nlo7w1KoUBS/view?usp=sharing",
     // recordingLink: "https://mediaspace.illinois.edu/media/t/1_9jlzhkww"
   },
   {
@@ -631,8 +631,8 @@ export const until: Record<1 | 2 | 3, Date> = {
     // location: "TBD",
     time: "12/12, " + timeslots["A"],
     location: rooms[2],
-    // slidesLink: "https://docs.google.com/presentation/d/1Jc4j8TkrgTpx9cZBq2k_PgENoIlfGSWP/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
-    // worksheetLink: "https://drive.google.com/file/d/1GOT2VcWSKMvXFhG1AL9UklDDGj4mxlDK/view?usp=sharing",
+    slidesLink: "https://docs.google.com/presentation/d/1Jc4j8TkrgTpx9cZBq2k_PgENoIlfGSWP/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    //worksheetLink: "https://drive.google.com/file/d/1GOT2VcWSKMvXFhG1AL9UklDDGj4mxlDK/view?usp=sharing",
     // keyLink: "https://drive.google.com/file/d/15zUDVNwS9xllTCr4S5nqQGXhQxL4Dvin/view?usp=sharing",
     // //scribblesLink: "  ",
     // recordingLink: "https://mediaspace.illinois.edu/media/t/1_f6s3268r"
@@ -655,7 +655,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     // location: "TBD",
     time: "12/12, " + timeslots["B"],
     location: rooms[2],
-    // slidesLink: "https://docs.google.com/presentation/d/1iCSgmaAaJAMmcuo5si1l2HvQj9Y66XiF/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    slidesLink: "https://docs.google.com/presentation/d/1iCSgmaAaJAMmcuo5si1l2HvQj9Y66XiF/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
     // scribblesLink: "https://drive.google.com/drive/folders/1Wxr3WUWe93oTvSvoW-mWLEtEOTXFJAfx?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1VvARW7eWCNgjC6CjvL86clXYVa-y3YEr/view?usp=sharing",
     // keyLink: "https://drive.google.com/file/d/1iXXsDVItfZ_0tNRYXD3yvRFy0peT30aN/view?usp=sharing",
