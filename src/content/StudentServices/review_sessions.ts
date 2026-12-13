@@ -555,10 +555,10 @@ export const until: Record<1 | 2 | 3, Date> = {
     time: "12/13, " + timeslots["A"],
     location: rooms[1],
     slidesLink: "https://docs.google.com/presentation/d/12ePwpG-iZyu1bXUUp5nW-W9eLaZJoUYV/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
-    // scribblesLink: "https://drive.google.com/file/d/1BJ_ET5n9F4DAHVfbnsNwDxZRJyCc-Le_/view?usp=sharing",
+    scribblesLink: "https://drive.google.com/file/d/1GoCRxQNsV6QvGUaZ-tdS7_OHtd5tJk2K/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1-E-r9PLQvbZEazMQuViKRUdJHzMyc9sw/view?usp=sharing",
     // keyLink: "https://drive.google.com/file/d/1fEjNmGThvBhsL99cfytRuHSnwKicNovV/view?usp=sharing",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_9g5jx8y4"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_lgft77h0"
   },
   // {
   //   course: "ECE 120",
@@ -586,9 +586,10 @@ export const until: Record<1 | 2 | 3, Date> = {
     time: "12/13, " + timeslots["A"],
     location: rooms[2],
     slidesLink: "https://docs.google.com/presentation/d/1mUBpwM_a9jPA7rjQSJmpJXZHr7GNLxq1/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    scribblesLink: "https://drive.google.com/file/d/1QKPaPex8X0_6MJ5hfL0qHNsyx1Mdv4t9/view?usp=sharing",
     worksheetLink: "https://drive.google.com/file/d/1yHD62UIxQAjbQ1mXIqz7drUjX38V9cW3/view?usp=sharing",
     keyLink: "https://drive.google.com/file/d/1bdSxDavQt2y3rcTf4oyRS9Qtb8jkv8yq/view?usp=sharing",
-    // recordingLink: "https://illinois.zoom.us/rec/play/2QktmJq37nYiu0AH3xQhMwy_-sRcQ8vbi_dnwvNW6Vl67pK6N3uZz4Fk_1qvwlLm817_TVkZGyw4IB-j.dhS4MUdI7KHkrHtK?eagerLoadZvaPages=sidemenu.billing.plan_management&accessLevel=meeting&canPlayFromShare=true&from=share_recording_detail&continueMode=true&oldStyle=true&componentName=rec-play&originRequestUrl=https%3A%2F%2Fillinois.zoom.us%2Frec%2Fshare%2FYVSQlaHH9ntrMp9vJxFvVW6-iYw6eS3EdS1x9dXVRe16db552_jOeloNyi77TRXJ.tJ5UstOJdm24olGH"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_3yk9w65l"
   },
   {
     course: "ECE 310",
@@ -597,6 +598,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     time: "12/13, " + timeslots["B"],
     location: rooms[2],
     slidesLink: "https://docs.google.com/presentation/d/1YC9jrht9hM2bMv_qCHs8U7hOrQ75zBQB/edit?usp=sharing&ouid=110352225493747190043&rtpof=true&sd=true",
+    scribblesLink: "https://drive.google.com/file/d/12VU44qaGiWp-0yph-kTZJgqZ4EbcNrqe/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1SdsYo0goyFEC_SlkCOJkUMvcDczbvhCN/view?usp=sharing",
     // keyLink: "https://drive.google.com/file/d/19puqsM3ylrPCBhkYp2IhUeRGc_YubnqF/view?usp=sharing",
     // recordingLink: "https://mediaspace.illinois.edu/media/t/1_ebo32whz"
