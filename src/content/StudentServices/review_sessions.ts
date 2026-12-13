@@ -623,7 +623,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     scribblesLink: "https://drive.google.com/file/d/1USq6vHpmJ93xmNtlpG3o9TORXxNPrKq6/view?usp=sharing",
     worksheetLink: "https://drive.google.com/file/d/16v5xZSu7Gl35qUxgwXZFvZC9D0vsJcBo/view?usp=sharing",
     keyLink: "https://drive.google.com/file/d/1GkTjW6vzL9BjKFUmUn7t7nlo7w1KoUBS/view?usp=sharing",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_9jlzhkww"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_puopkh05"
   },
   {
     course: "ECE 330",
