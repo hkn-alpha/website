@@ -577,7 +577,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     scribblesLink: "https://drive.google.com/file/d/1ynGQdimVzF_MDbQ3hj9XbtgeDVEA-4PT/view?usp=sharing",  
     worksheetLink: "https://drive.google.com/file/d/1MMLBxJBUVNbongmxIszzKYn55v2_KKsu/view?usp=sharing",
     keyLink: "https://drive.google.com/file/d/1l4JaElhY7uvYFRX4NID5quBPqUjJ8zyY/view?usp=sharing",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_as7y7ztf"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_l9ioqrhv"
   },
   {
     course: "ECE 220",
@@ -601,7 +601,7 @@ export const until: Record<1 | 2 | 3, Date> = {
     scribblesLink: "https://drive.google.com/file/d/12VU44qaGiWp-0yph-kTZJgqZ4EbcNrqe/view?usp=sharing",
     // worksheetLink: "https://drive.google.com/file/d/1SdsYo0goyFEC_SlkCOJkUMvcDczbvhCN/view?usp=sharing",
     // keyLink: "https://drive.google.com/file/d/19puqsM3ylrPCBhkYp2IhUeRGc_YubnqF/view?usp=sharing",
-    // recordingLink: "https://mediaspace.illinois.edu/media/t/1_ebo32whz"
+    recordingLink: "https://mediaspace.illinois.edu/media/t/1_9noevey4"
   },
   { 
     course: "ECE 313",
