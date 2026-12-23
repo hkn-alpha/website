@@ -1,0 +1,174 @@
+rules_version = '2';
+
+// These rules are what keeps initiates' data private: the website's own checks
+// only make it nicer to use. Anything not allowed here is refused.
+// After editing, run `npm run test:rules`.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Who is asking ----
+
+    // Without a verified email, anyone could sign up as someone else
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    function myRosterPath() {
+      return /databases/$(database)/documents/initiates/$(request.auth.token.email);
+    }
+
+    function isInitiate() {
+      return isVerified()
+        && request.auth.token.email.matches('.*@illinois[.]edu')
+        && exists(myRosterPath());
+    }
+
+    function myInitiateId() {
+      return get(myRosterPath()).data.initiateId;
+    }
+
+    // ---- Claiming points ----
+    //
+    // A claim is three writes saved together, and each one's rule checks the others:
+    //   1. claims/{eventId_initiateId}   the claim itself
+    //   2. initiates/{email}             lastClaimId, set to the new claim, and for a
+    //                                    mandatory event, completed
+    //   3. leaderboard/{initiateId}      points, raised by exactly the claimed amount
+    // lastClaimId lives on the private roster entry, not on the leaderboard, because
+    // it shows which event the person attended.
+
+    function claimPath(claimId) {
+      return /databases/$(database)/documents/claims/$(claimId);
+    }
+
+    function isCreatedNow(claimId) {
+      return !exists(claimPath(claimId)) && existsAfter(claimPath(claimId));
+    }
+
+    function isOpen(event) {
+      return event.opensAt <= request.time
+        && (event.closesAt == null || request.time < event.closesAt);
+    }
+
+    function eventData(eventId) {
+      return get(/databases/$(database)/documents/events/$(eventId)).data;
+    }
+
+    function currentSettings() {
+      return get(/databases/$(database)/documents/settings/current).data;
+    }
+
+    // The first time someone claims an event that is mandatory for their level, it
+    // is ticked off their checklist and gives no points. Any later one, such as a
+    // second General Meeting, is an ordinary event.
+    function ticksOffMandatory(event, person) {
+      return event.get('mandatoryId', null) != null
+        && event.mandatoryId in currentSettings().mandatory
+        && person.level in currentSettings().mandatory[event.mandatoryId].levels
+        && !(event.mandatoryId in person.get('completed', {}));
+    }
+
+    function claimMatchesEvent(claim) {
+      let event = eventData(claim.eventId);
+      let secret = get(/databases/$(database)/documents/eventCodes/$(claim.eventId)).data;
+      let mandatory = ticksOffMandatory(event, get(myRosterPath()).data);
+      return isOpen(event)
+        && claim.code == secret.code
+        && claim.mandatory == mandatory
+        && (mandatory
+          ? claim.points == 0 && claim.selfReported == false
+          : claim.points in event.pointOptions
+            && claim.selfReported == (event.pointOptions.size() > 1));
+    }
+
+    // Whether the checklist changes by exactly what the new claim ticks off
+    function checklistMatchesClaim(before, after) {
+      let claim = getAfter(claimPath(after.lastClaimId)).data;
+      let done = before.get('completed', {});
+      return claim.mandatory
+        ? after.completed.diff(done).affectedKeys()
+            .hasOnly([eventData(claim.eventId).mandatoryId])
+          && after.completed[eventData(claim.eventId).mandatoryId]
+            == {'claimId': after.lastClaimId}
+        : after.get('completed', {}) == done;
+    }
+
+    function claimIsCounted(claimId, claim) {
+      let entry = /databases/$(database)/documents/leaderboard/$(claim.initiateId);
+      return getAfter(myRosterPath()).data.lastClaimId == claimId
+        && getAfter(entry).data.points == get(entry).data.points + claim.points;
+    }
+
+    function isValidClaim(claimId, claim) {
+      return claim.keys().hasOnly(['eventId', 'initiateId', 'points', 'code', 'selfReported', 'mandatory', 'createdAt'])
+        && claim.initiateId == myInitiateId()
+        // This ID is what limits each person to one claim per event
+        && claimId == claim.eventId + '_' + claim.initiateId
+        && claim.createdAt == request.time
+        && currentSettings().claimsOpen == true
+        && claimMatchesEvent(claim)
+        && claimIsCounted(claimId, claim);
+    }
+
+    // ---- Data ----
+
+    // Admins are added and removed only in the Firebase console
+    match /admins/{email} {
+      allow get: if isVerified() && email == request.auth.token.email;
+    }
+
+    match /settings/{id} {
+      allow read: if isInitiate() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /initiates/{email} {
+      // Allowed even when there is no entry, so the site can say "not on the roster"
+      allow get: if isVerified() && email == request.auth.token.email;
+      allow update: if isInitiate()
+        && email == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['lastClaimId', 'completed'])
+        && isCreatedNow(request.resource.data.lastClaimId)
+        && checklistMatchesClaim(resource.data, request.resource.data);
+      allow read, write: if isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read: if isInitiate() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /eventCodes/{eventId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /claims/{claimId} {
+      allow read: if isInitiate() && resource.data.initiateId == myInitiateId();
+      allow create: if isInitiate() && isValidClaim(claimId, request.resource.data);
+      allow read, write: if isAdmin();
+    }
+
+    match /adjustments/{id} {
+      allow read: if isInitiate() && resource.data.initiateId == myInitiateId();
+      allow read, write: if isAdmin();
+    }
+
+    match /leaderboard/{initiateId} {
+      allow read: if isInitiate() || isAdmin();
+      allow update: if isInitiate()
+        && initiateId == myInitiateId()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points'])
+        && isCreatedNow(getAfter(myRosterPath()).data.lastClaimId)
+        && request.resource.data.points == resource.data.points
+          + getAfter(claimPath(getAfter(myRosterPath()).data.lastClaimId)).data.points;
+      allow write: if isAdmin();
+    }
+  }
+}

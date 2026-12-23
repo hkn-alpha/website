@@ -1,0 +1,324 @@
+/* Shared by the initiate and admin pages. Everything is scoped to .initiation. */
+
+.initiation {
+  background-color: #0f2040;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.initiation .content {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 5px auto 40px;
+  padding: 0 23px;
+}
+
+.initiation .content.wide {
+  max-width: 1100px;
+}
+
+.initiation h1 {
+  margin-bottom: 20px;
+}
+
+.initiation h2 {
+  font-size: 22px;
+  margin: 20px 0 10px;
+}
+
+.initiation a {
+  color: white;
+}
+
+.initiation .content a {
+  text-decoration: underline;
+}
+
+.initiation p {
+  text-align: left;
+  margin: 0 0 20px;
+}
+
+.initiation form {
+  display: flex;
+  flex-direction: column;
+}
+
+.initiation label {
+  font-size: 16px;
+}
+
+.initiation input,
+.initiation select,
+.initiation textarea {
+  width: 100%;
+  background-color: #0f2040;
+  border: none;
+  border-bottom: 3px solid #546482;
+  color: white;
+  font-family: inherit;
+  font-size: 18px;
+  margin-bottom: 20px;
+  padding: 8px 2px;
+}
+
+/* Makes the browser's date picker and its icon match the dark page */
+.initiation input,
+.initiation select {
+  color-scheme: dark;
+}
+
+.initiation textarea {
+  border: 3px solid #546482;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.initiation .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.initiation .checkbox input {
+  margin: 0;
+}
+
+.initiation input[readonly] {
+  color: #ddd;
+  border-bottom-style: dotted;
+}
+
+.initiation .note {
+  color: #ddd;
+  font-size: 15px;
+}
+
+.initiation input + .note,
+.initiation .fields + .note {
+  margin-top: -12px;
+}
+
+.initiation .error {
+  color: #ffb3a1;
+  margin-top: 20px;
+}
+
+.initiation button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.initiation .primary-button {
+  align-self: flex-start;
+  background-color: #e84a27;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  font-size: 18px;
+  padding: 10px 24px;
+}
+
+.initiation .primary-button:disabled {
+  background-color: #546482;
+  cursor: default;
+}
+
+.initiation .form-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.initiation .link-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 17px;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.initiation .note .link-button {
+  font-size: inherit;
+}
+
+.initiation .saved {
+  margin-top: 20px;
+}
+
+.initiation .notice {
+  border: 2px solid #ffe0a3;
+  border-radius: 3px;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  padding: 15px 20px;
+}
+
+.initiation .notice.overdue {
+  border-color: #ffb3a1;
+}
+
+.initiation .notice p,
+.initiation .notice .note {
+  margin: 8px 0 0;
+}
+
+.initiation span.overdue {
+  color: #ffb3a1;
+  display: block;
+  font-size: 14px;
+}
+
+.initiation .tabs,
+.initiation .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.initiation .tabs {
+  border-bottom: 3px solid #546482;
+}
+
+.initiation .tabs button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: white;
+  font-size: 18px;
+  margin-bottom: -3px;
+  padding: 10px 5px;
+}
+
+.initiation .tabs button[aria-pressed="true"] {
+  border-bottom-color: #e84a27;
+}
+
+.initiation .panel {
+  border: 2px solid #546482;
+  border-radius: 3px;
+  margin-bottom: 25px;
+  padding: 20px;
+}
+
+.initiation .panel h2 {
+  margin-top: 0;
+}
+
+.initiation .panel > .link-button {
+  margin-top: 15px;
+}
+
+/* Fields side by side, wrapping onto new lines on small screens */
+.initiation .fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 25px;
+}
+
+.initiation .fields > div {
+  flex: 1 1 180px;
+}
+
+.initiation .table-container {
+  overflow-x: auto;
+  margin-bottom: 25px;
+}
+
+.initiation table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.initiation th,
+.initiation td {
+  padding: 10px 8px;
+  text-align: left;
+}
+
+.initiation th {
+  border-bottom: 3px solid white;
+  white-space: nowrap;
+}
+
+.initiation td {
+  border-bottom: 1px solid #546482;
+}
+
+.initiation th.wrap {
+  white-space: normal;
+}
+
+.initiation td input {
+  margin: 0;
+}
+
+.initiation input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.initiation .muted {
+  color: #b9c1d0;
+  font-size: 15px;
+}
+
+.initiation td .link-button {
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+.initiation td code {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.initiation .faded td {
+  color: #b9c1d0;
+}
+
+.initiation tr.problem td {
+  color: #ffb3a1;
+}
+
+.initiation .nowrap {
+  white-space: nowrap;
+}
+
+.initiation .capitalized {
+  text-transform: capitalize;
+}
+
+.initiation button:focus-visible,
+.initiation select:focus-visible,
+.initiation textarea:focus-visible,
+.initiation input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Closer, so that it doesn't cut into the label above */
+.initiation select:focus-visible,
+.initiation textarea:focus-visible,
+.initiation input:not([type="checkbox"]):focus-visible {
+  outline-offset: 0;
+}
+
+/* The logo hangs below the navigation bar and would cover the heading */
+@media only screen and (max-width: 600px) {
+  .initiation .content {
+    padding: 60px 15px 0;
+  }
+}

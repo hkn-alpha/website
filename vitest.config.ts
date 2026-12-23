@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
 export default defineConfig({
@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    // These need the Firestore emulator; see vitest.rules.config.ts
+    exclude: [...configDefaults.exclude, "test/rules/**"],
   },
 });

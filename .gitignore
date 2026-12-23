@@ -16,6 +16,9 @@ dist-ssr
 worker/.dev.vars
 worker/.wrangler
 
+# Firebase CLI cache
+.firebase
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
