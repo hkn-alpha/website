@@ -102,19 +102,20 @@ describe("mandatory events and readiness", () => {
   const NOTHING_NEEDED = { social: 0, service: 0, any: 0 };
   const done = (...ids: string[]) =>
     Object.fromEntries(ids.map((id) => [id, { claimId: `${id}_1` }]));
-  const BEFORE_CEREMONY = done("welcome", "olympics", "generalMeeting", "election");
+  const BEFORE_CEREMONY = done("welcome", "olympics", "generalMeeting", "interview", "election");
 
-  test("undergraduates have five, and graduates skip the Olympics", () => {
+  test("undergraduates have six, and graduates skip the Olympics", () => {
     const names = (level: "undergraduate" | "graduate") =>
       checklistFor({ level, completed: {} }, mandatory).map((item) => item.name);
     expect(names("undergraduate")).toEqual([
       "Initiate Welcome",
       "Initiate Olympics",
       "General Meeting",
+      "Interview",
       "HKN Election",
       "HKN Initiation Ceremony",
     ]);
-    expect(names("graduate")).toHaveLength(4);
+    expect(names("graduate")).toHaveLength(5);
     expect(names("graduate")).not.toContain("Initiate Olympics");
   });
 
@@ -133,10 +134,25 @@ describe("mandatory events and readiness", () => {
   test("points, mandatory events and dues are all needed", () => {
     expect(standing(done("welcome"), false, { social: 2, service: 0, any: 0 })).toEqual({
       ready: false,
-      missing: ["2 social points", "Initiate Olympics", "General Meeting", "HKN Election", "dues"],
+      missing: ["2 social points", "Initiate Olympics", "General Meeting", "Interview", "HKN Election", "dues"],
       finished: false,
     });
     expect(standing(BEFORE_CEREMONY, false).ready).toBe(false);
+  });
+
+  test("the admin sees that a private result must be a pass", () => {
+    const missing = (results?: Record<string, { passed: boolean }>) => {
+      const checklist = checklistFor(
+        { level: "undergraduate", completed: BEFORE_CEREMONY },
+        mandatory
+      );
+      return standingOf(NOTHING_NEEDED, checklist, true, results).missing;
+    };
+    expect(missing({ interview: { passed: true } })).toEqual([]);
+    expect(missing({ interview: { passed: false } })).toEqual(["Interview (not passed)"]);
+    expect(missing({})).toEqual(["Interview"]);
+    // The initiate's own page has no results, and must not hint at one
+    expect(missing()).toEqual([]);
   });
 });
 

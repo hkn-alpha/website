@@ -15,6 +15,11 @@ export type MandatoryEvent = {
   order: number;
   /** For the ceremony itself, which nobody can attend before being ready for it */
   last: boolean;
+  /**
+   * For the interview: the admin records privately whether each person passed.
+   * Missing from settings saved before this was added.
+   */
+  privateResult?: boolean;
   /** Suggested points for people it isn't mandatory for, or who already did it */
   otherwisePoints: number | null;
 };
@@ -91,6 +96,14 @@ export type Adjustment = {
   points: number;
   reason: string;
   createdAt: Timestamp;
+};
+
+/** results/{mandatoryId}_{initiateId}, which only the admin can read */
+export type Result = {
+  mandatoryId: string;
+  initiateId: string;
+  passed: boolean;
+  note: string;
 };
 
 /** leaderboard/{initiateId}, visible to every initiate */

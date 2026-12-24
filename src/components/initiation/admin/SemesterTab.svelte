@@ -97,8 +97,9 @@
 
 {#if deletedName}
   <p role="status">
-    <strong>{deletedName} has ended.</strong> Its people, claims, events and codes are deleted. The
-    files you saved are now the only record. To prepare the next semester, open Settings.
+    <strong>{deletedName} has ended.</strong> Its people, claims, results, events and codes are
+    deleted. The files you saved are now the only record. To prepare the next semester, open
+    Settings.
   </p>
 {:else}
   {#if !final}
@@ -141,7 +142,8 @@
   {:else}
     <p>
       Claims are paused. Nothing has been deleted yet, and you can still cancel. The files contain
-      names, emails and points, so keep them in the board's Drive and don't share them publicly.
+      names, emails, points and private results, so keep them in the board's Drive and don't share
+      them publicly.
     </p>
     <h3>1. Download all four files</h3>
     <!-- Starts over if the files had to be made again -->

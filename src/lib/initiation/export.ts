@@ -1,8 +1,16 @@
 // Builds the spreadsheets the board keeps after a semester is deleted from the site
 
 import type { WithId } from "./live";
-import { checklistFor, pointsNeeded, standingOf, sumPoints } from "./points";
-import type { Adjustment, Claim, EventCode, Initiate, PointEvent, Settings } from "./types";
+import { checklistFor, pointsNeeded, resultsOf, standingOf, sumPoints } from "./points";
+import type {
+  Adjustment,
+  Claim,
+  EventCode,
+  Initiate,
+  PointEvent,
+  Result,
+  Settings,
+} from "./types";
 
 /** Everything recorded about a semester. A roster entry's `id` is the person's email. */
 export type Snapshot = {
@@ -12,6 +20,7 @@ export type Snapshot = {
   codes: WithId<EventCode>[];
   claims: WithId<Claim>[];
   adjustments: WithId<Adjustment>[];
+  results: WithId<Result>[];
 };
 
 export type ExportFile = { title: string; fileName: string; csv: string };
@@ -53,7 +62,8 @@ export function exportFiles(snapshot: Snapshot): ExportFile[] {
   ];
 }
 
-function rosterRows({ settings, roster, events, claims, adjustments }: Snapshot): Cell[][] {
+function rosterRows(snapshot: Snapshot): Cell[][] {
+  const { settings, roster, events, claims, adjustments } = snapshot;
   const eventById = Object.fromEntries(events.map((event) => [event.id, event]));
   const mandatory = Object.entries(settings.mandatory).sort(([, a], [, b]) => a.order - b.order);
 
@@ -64,7 +74,8 @@ function rosterRows({ settings, roster, events, claims, adjustments }: Snapshot)
       const totals = sumPoints(claims.filter(isTheirs), adjustments.filter(isTheirs), eventById);
       const checklist = checklistFor(person, settings.mandatory);
       const needs = pointsNeeded(totals, settings.requirements[person.level]);
-      const standing = standingOf(needs, checklist, person.duesPaid);
+      const results = resultsOf(person.initiateId, snapshot.results);
+      const standing = standingOf(needs, checklist, person.duesPaid, results);
       return [
         person.name,
         person.id,
@@ -76,6 +87,11 @@ function rosterRows({ settings, roster, events, claims, adjustments }: Snapshot)
         ...mandatory.map(([id]) => {
           const item = checklist.find((entry) => entry.id === id);
           if (!item) return "Not needed";
+          if (item.privateResult) {
+            const result = results[id];
+            if (!result) return "Missing";
+            return (result.passed ? "Passed" : "Not passed") + (result.note && `: ${result.note}`);
+          }
           if (!item.completion) return "Missing";
           return "reason" in item.completion ? `By hand: ${item.completion.reason}` : "Attended";
         }),

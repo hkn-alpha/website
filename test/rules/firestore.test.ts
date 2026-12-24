@@ -87,6 +87,7 @@ beforeEach(async () => {
     set("claims/past_grace1", { eventId: "past", initiateId: "grace1", points: 5 });
     set("adjustments/forAda", { initiateId: "ada1", points: 1 });
     set("adjustments/forGrace", { initiateId: "grace1", points: 1 });
+    set("results/interview_ada1", { mandatoryId: "interview", initiateId: "ada1", passed: false, note: "" });
     await batch.commit();
   });
 });
@@ -168,7 +169,7 @@ describe("people without access", () => {
     const db = connect();
     for (const name of [
       "admins", "settings", "initiates", "events", "eventCodes",
-      "claims", "adjustments", "leaderboard",
+      "claims", "adjustments", "results", "leaderboard",
     ]) {
       await assertFails(list(db, name));
     }
@@ -238,6 +239,14 @@ describe("what an initiate can read", () => {
     await assertFails(list(db, "eventCodes"));
   });
 
+  test("never private results, not even their own", async () => {
+    const db = signedIn(ADA);
+    await assertFails(read(db, "results/interview_ada1"));
+    await assertFails(read(db, "results/interview_grace1"));
+    await assertFails(list(db, "results"));
+    await assertFails(getDocs(query(collection(db, "results"), where("initiateId", "==", "ada1"))));
+  });
+
   test("never who the admins are", async () => {
     const db = signedIn(ADA);
     await assertFails(read(db, `admins/${ADMIN}`));
@@ -254,6 +263,8 @@ describe("what an initiate can't change", () => {
     "eventCodes/open",
     "initiates/friend@illinois.edu",
     "adjustments/new",
+    "results/interview_ada1",
+    "results/new",
     "leaderboard/new",
     "anything/else",
   ])("%s", async (path) => {
@@ -468,7 +479,7 @@ describe("mandatory events", () => {
 describe("the admin", () => {
   test.each([
     "settings", "initiates", "events", "eventCodes",
-    "claims", "adjustments", "leaderboard",
+    "claims", "adjustments", "results", "leaderboard",
   ])("can read, add, change and delete %s", async (name) => {
     const db = signedIn(ADMIN);
     const entry = doc(db, `${name}/new`);

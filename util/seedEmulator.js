@@ -32,8 +32,9 @@ const settings = {
     welcome: { name: "Initiate Welcome", levels: ["undergraduate", "graduate"], order: 1, last: false, otherwisePoints: null },
     olympics: { name: "Initiate Olympics", levels: ["undergraduate"], order: 2, last: false, otherwisePoints: 2 },
     generalMeeting: { name: "General Meeting", levels: ["undergraduate", "graduate"], order: 3, last: false, otherwisePoints: 1 },
-    election: { name: "HKN Election", levels: ["undergraduate", "graduate"], order: 4, last: false, otherwisePoints: null },
-    ceremony: { name: "HKN Initiation Ceremony", levels: ["undergraduate", "graduate"], order: 5, last: true, otherwisePoints: null },
+    interview: { name: "Interview", levels: ["undergraduate", "graduate"], order: 4, last: false, privateResult: true, otherwisePoints: null },
+    election: { name: "HKN Election", levels: ["undergraduate", "graduate"], order: 5, last: false, otherwisePoints: null },
+    ceremony: { name: "HKN Initiation Ceremony", levels: ["undergraduate", "graduate"], order: 6, last: true, otherwisePoints: null },
   },
 };
 
@@ -79,7 +80,15 @@ const claims = [
 
 const excuses = [
   { initiateId: "i2", mandatoryId: "olympics", reason: "Injured" },
+  { initiateId: "i2", mandatoryId: "interview", reason: "Recorded by the board" },
+  { initiateId: "i1", mandatoryId: "interview", reason: "Recorded by the board" },
   { initiateId: "i2", mandatoryId: "election", reason: "Voted remotely" },
+];
+
+// Private results, which only the admin can see
+const results = [
+  { mandatoryId: "interview", initiateId: "i1", passed: false, note: "Made-up note" },
+  { mandatoryId: "interview", initiateId: "i2", passed: true, note: "" },
 ];
 
 const paidDues = ["i2", "i3"];
@@ -190,6 +199,10 @@ async function seedFirestore() {
 
       for (const { id, ...adjustment } of adjustments) {
         set(`adjustments/${id}`, { ...adjustment, createdAt: hoursFromNow(-1) });
+      }
+
+      for (const result of results) {
+        set(`results/${result.mandatoryId}_${result.initiateId}`, result);
       }
 
       await batch.commit();

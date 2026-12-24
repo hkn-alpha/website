@@ -56,6 +56,10 @@ const snapshot: Snapshot = {
   adjustments: [
     { id: "x", initiateId: "a", category: "service", points: -1, reason: "Too many", createdAt: at("2027-02-04T12:00") },
   ],
+  results: [
+    { id: "interview_a", mandatoryId: "interview", initiateId: "a", passed: true, note: "" },
+    { id: "interview_g", mandatoryId: "interview", initiateId: "g", passed: false, note: "Late" },
+  ],
 };
 
 const [roster, claims, corrections, events] = exportFiles(snapshot);
@@ -69,15 +73,15 @@ test("files are named after the semester", () => {
 test("the roster has final totals, mandatory events, dues and what is missing", () => {
   expect(lines(roster)[0]).toBe(
     "Name,Email,Level,Social,Service,Flex,Total,Initiate Welcome,Initiate Olympics," +
-      "General Meeting,HKN Election,HKN Initiation Ceremony,Dues paid,Status,Still needed"
+      "General Meeting,Interview,HKN Election,HKN Initiation Ceremony,Dues paid,Status,Still needed"
   );
   // Text that a spreadsheet would run as a formula is made harmless
   expect(lines(roster)[1]).toBe(
-    '"\'=Ada, Fake",ada@illinois.edu,undergraduate,0,1,0,1,Attended,Missing,Missing,Missing,' +
+    '"\'=Ada, Fake",ada@illinois.edu,undergraduate,0,1,0,1,Attended,Missing,Missing,Passed,Missing,' +
       "Missing,Yes,Not ready,12 social points; 11 service points; 6 more points of any kind; " +
       "Initiate Olympics; General Meeting; HKN Election"
   );
-  expect(lines(roster)[2]).toContain('Missing,Not needed,Missing,"By hand: Said ""sick"", excused"');
+  expect(lines(roster)[2]).toContain('Missing,Not needed,Missing,Not passed: Late,"By hand: Said ""sick"", excused"');
 });
 
 test("claims and corrections are listed oldest first", () => {

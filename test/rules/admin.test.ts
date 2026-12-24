@@ -14,7 +14,9 @@ import {
   removeClaim,
   removeCorrection,
   removePerson,
+  removeResult,
   savePeople,
+  saveResult,
   saveSettings,
   updateEvent,
 } from "../../src/lib/initiation/admin";
@@ -128,10 +130,11 @@ test("removing someone deletes their records and nobody else's", async () => {
   for (const { initiateId } of [ada, grace]) {
     await write(`claims/e_${initiateId}`, { eventId: "e", initiateId, points: 1 });
     await write(`adjustments/${initiateId}`, { initiateId, points: 1 });
+    await write(`results/interview_${initiateId}`, { initiateId, passed: true });
   }
 
   await removePerson(ada);
-  for (const name of ["initiates", "leaderboard", "claims", "adjustments"]) {
+  for (const name of ["initiates", "leaderboard", "claims", "adjustments", "results"]) {
     const left = await list(name);
     expect(left, name).toHaveLength(1);
     expect(JSON.stringify(left[0])).toContain(grace.initiateId);
@@ -174,6 +177,36 @@ test("mandatory events can be ticked off by hand, and undone", async () => {
   await excuse("ada@illinois.edu", "election", "Voted remotely");
   await removeExcuse("ada@illinois.edu", "welcome");
   expect(await completed()).toEqual({ election: { reason: "Voted remotely" } });
+});
+
+test("a private result looks the same to the initiate whether or not they passed", async () => {
+  await savePeople([person("Ada"), person("Grace")], []);
+  const [ada, grace]: RosterEntry[] = await list("initiates");
+  await saveResult(ada, "interview", { passed: true, note: "" });
+  await saveResult(grace, "interview", { passed: false, note: "Private" });
+
+  const own = async ({ id }: RosterEntry) => (await read(`initiates/${id}`)).completed;
+  expect(await own(ada)).toEqual({ interview: { reason: "Recorded by the board" } });
+  expect(await own(grace)).toEqual(await own(ada));
+  expect(await read(`results/interview_${grace.initiateId}`)).toEqual({
+    mandatoryId: "interview",
+    initiateId: grace.initiateId,
+    passed: false,
+    note: "Private",
+  });
+
+  await removeResult(grace, "interview");
+  expect(await own(grace)).toEqual({});
+  expect(await list("results")).toHaveLength(1);
+});
+
+test("a private result doesn't replace or undo a claim", async () => {
+  const { ada, initiateId } = await setUpAda();
+  await saveResult(ada, "generalMeeting", { passed: true, note: "" });
+  await removeResult(ada, "generalMeeting");
+  expect((await read("initiates/ada@illinois.edu")).completed.generalMeeting).toEqual({
+    claimId: `meeting_${initiateId}`,
+  });
 });
 
 test("changing a mandatory event's points leaves the claims that ticked it off", async () => {
@@ -311,15 +344,23 @@ test("a change after the export is noticed", async () => {
 
   await addCorrection({ initiateId, category: "social", points: 1, reason: "Late fix" });
   expect(await isUnchanged(snapshot)).toBe(false);
+
+  const latest = await loadSnapshot();
+  await saveResult(latest.roster[0], "interview", { passed: true, note: "" });
+  expect(await isUnchanged(latest)).toBe(false);
 });
 
 test("ending a semester deletes its data, and keeps the requirements and the admin", async () => {
-  await setUpAda();
+  const { ada } = await setUpAda();
+  await saveResult(ada, "interview", { passed: true, note: "" });
   await savePeople(Array.from({ length: 450 }, (_, i) => person(`Person${i}`)), []);
   await setClaimsOpen(false);
   await deleteSemester();
 
-  for (const name of ["initiates", "claims", "adjustments", "leaderboard", "events", "eventCodes"]) {
+  const deleted = [
+    "initiates", "claims", "adjustments", "results", "leaderboard", "events", "eventCodes",
+  ];
+  for (const name of deleted) {
     expect(await list(name), name).toEqual([]);
   }
   expect(await read("settings/current")).toEqual({

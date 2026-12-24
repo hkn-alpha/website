@@ -6,6 +6,7 @@ import type {
   Initiate,
   PointEvent,
   Requirement,
+  Result,
   Settings,
 } from "./types";
 
@@ -75,6 +76,7 @@ export type ChecklistItem = {
   id: string;
   name: string;
   last: boolean;
+  privateResult: boolean;
   completion: Completion | undefined;
 };
 
@@ -86,7 +88,19 @@ export function checklistFor(
   return Object.entries(mandatory)
     .filter(([, item]) => item.levels.includes(level))
     .sort(([, a], [, b]) => a.order - b.order)
-    .map(([id, { name, last }]) => ({ id, name, last, completion: completed[id] }));
+    .map(([id, { name, last, privateResult = false }]) => ({
+      id,
+      name,
+      last,
+      privateResult,
+      completion: completed[id],
+    }));
+}
+
+/** One person's private results, by mandatory event ID */
+export function resultsOf(initiateId: string, results: Result[]): Record<string, Result> {
+  const theirs = results.filter((result) => result.initiateId === initiateId);
+  return Object.fromEntries(theirs.map((result) => [result.mandatoryId, result]));
 }
 
 export type Standing = {
@@ -97,11 +111,25 @@ export type Standing = {
   finished: boolean;
 };
 
-export function standingOf(needs: Needs, checklist: ChecklistItem[], duesPaid: boolean): Standing {
-  const missed = checklist.filter((item) => !item.completion);
+/**
+ * `results` are the person's private results by mandatory event ID. Only the admin has
+ * them; without them, a recorded result counts as done whether or not they passed.
+ */
+export function standingOf(
+  needs: Needs,
+  checklist: ChecklistItem[],
+  duesPaid: boolean,
+  results?: Record<string, Pick<Result, "passed">>
+): Standing {
+  const isDone = ({ id, privateResult, completion }: ChecklistItem) =>
+    results && privateResult ? results[id]?.passed === true : completion !== undefined;
+  const describe = ({ id, name, privateResult }: ChecklistItem) =>
+    privateResult && results?.[id]?.passed === false ? `${name} (not passed)` : name;
+
+  const missed = checklist.filter((item) => !isDone(item));
   const missing = [
     ...listNeeds(needs),
-    ...missed.filter((item) => !item.last).map((item) => item.name),
+    ...missed.filter((item) => !item.last).map(describe),
     ...(duesPaid ? [] : ["dues"]),
   ];
   const ready = missing.length === 0;

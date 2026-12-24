@@ -54,7 +54,11 @@
   {#if standing.finished}
     <p>You've finished everything. Welcome to HKN!</p>
   {:else if standing.ready}
-    <p>You're ready for initiation! All that's left is the ceremony.</p>
+    <!-- Doesn't say they're ready: that can also depend on a result only the admin sees -->
+    <p>
+      You've done everything on your list before the ceremony. The board will confirm who is
+      ready for initiation.
+    </p>
   {/if}
   <DuesNotice
     paid={$me.duesPaid}

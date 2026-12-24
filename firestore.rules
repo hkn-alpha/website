@@ -160,6 +160,12 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Whether someone passed, such as their interview, and the admin's notes on it.
+    // Nobody else can read these, not even the person they're about.
+    match /results/{id} {
+      allow read, write: if isAdmin();
+    }
+
     match /leaderboard/{initiateId} {
       allow read: if isInitiate() || isAdmin();
       allow update: if isInitiate()

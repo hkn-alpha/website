@@ -7,6 +7,7 @@
     Initiate,
     LeaderboardEntry,
     PointEvent,
+    Result,
     Settings,
   } from "../../../lib/initiation/types";
   import ClaimsTab from "./ClaimsTab.svelte";
@@ -24,6 +25,7 @@
 
   const claims = watchCollection<Claim>("claims");
   const adjustments = watchCollection<Adjustment>("adjustments");
+  const results = watchCollection<Result>("results");
 
   const tabs = [
     "Events and tasks",
@@ -38,7 +40,7 @@
 
 <h1>HKN Admin</h1>
 
-{#if $settings === undefined || !$roster || !$leaderboard || !$events || !$codes || !$claims || !$adjustments}
+{#if $settings === undefined || !$roster || !$leaderboard || !$events || !$codes || !$claims || !$adjustments || !$results}
   <p role="status">Loading...</p>
 {:else if $settings === null}
   <p>Before anything else, please check these settings and save them.</p>
@@ -63,6 +65,7 @@
       events={$events}
       claims={$claims}
       adjustments={$adjustments}
+      results={$results}
     />
   {:else if tab === "Claims"}
     <ClaimsTab

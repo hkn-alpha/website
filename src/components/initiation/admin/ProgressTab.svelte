@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { excuse, removeExcuse, setDuesPaid } from "../../../lib/initiation/admin";
+  import {
+    excuse,
+    removeExcuse,
+    removeResult,
+    saveResult,
+    setDuesPaid,
+  } from "../../../lib/initiation/admin";
   import type { RosterEntry } from "../../../lib/initiation/admin";
   import type { WithId } from "../../../lib/initiation/live";
   import { duesStatus, formatDay } from "../../../lib/initiation/dues";
@@ -7,17 +13,25 @@
   import {
     checklistFor,
     pointsNeeded,
+    resultsOf,
     standingOf,
     sumPoints,
   } from "../../../lib/initiation/points";
   import type { ChecklistItem } from "../../../lib/initiation/points";
-  import type { Adjustment, Claim, PointEvent, Settings } from "../../../lib/initiation/types";
+  import type {
+    Adjustment,
+    Claim,
+    PointEvent,
+    Result,
+    Settings,
+  } from "../../../lib/initiation/types";
 
   export let settings: Settings;
   export let roster: RosterEntry[];
   export let events: WithId<PointEvent>[];
   export let claims: Claim[];
   export let adjustments: Adjustment[];
+  export let results: Result[];
 
   const filters = {
     everyone: "Everyone",
@@ -39,11 +53,13 @@
       const totals = sumPoints(claims.filter(isTheirs), adjustments.filter(isTheirs), eventById);
       const needs = pointsNeeded(totals, settings.requirements[person.level]);
       const checklist = checklistFor(person, settings.mandatory);
+      const theirResults = resultsOf(person.initiateId, results);
       return {
         person,
         totals,
+        results: theirResults,
         checklist: new Map(checklist.map((item) => [item.id, item])),
-        standing: standingOf(needs, checklist, person.duesPaid),
+        standing: standingOf(needs, checklist, person.duesPaid, theirResults),
       };
     });
   $: shown = people.filter(
@@ -77,6 +93,38 @@
     });
   }
 
+  function handleResult(
+    person: RosterEntry,
+    item: ChecklistItem,
+    current: Result | undefined,
+    box: HTMLSelectElement
+  ) {
+    const { value } = box;
+    const undo = () => (box.value = resultValue(current));
+    if (!value && !confirm(`Clear ${person.name}'s ${item.name} result, and any note on it?`)) {
+      undo();
+      return;
+    }
+    attempt(async () => {
+      try {
+        await (value
+          ? saveResult(person, item.id, { passed: value === "passed", note: current?.note ?? "" })
+          : removeResult(person, item.id));
+      } catch (e) {
+        undo();
+        throw e;
+      }
+    });
+  }
+
+  const resultValue = (result: Result | undefined) =>
+    result ? (result.passed ? "passed" : "notPassed") : "";
+
+  function handleNote(person: RosterEntry, item: ChecklistItem, { passed, note }: Result) {
+    const typed = prompt(`Private note on ${person.name}'s ${item.name}. Only the admin sees it.`, note);
+    if (typed !== null) attempt(() => saveResult(person, item.id, { passed, note: typed.trim() }));
+  }
+
   function handleExcuse(person: RosterEntry, item: ChecklistItem) {
     const reason = prompt(`Why should ${item.name} be ticked off for ${person.name}?`)?.trim();
     if (reason) attempt(() => excuse(person.id, item.id, reason));
@@ -102,6 +150,12 @@
   "Dues" when someone pays. Choose "Tick off" to mark a mandatory event by hand, such as
   for an excused absence.
 </p>
+{#if Object.values(settings.mandatory).some((item) => item.privateResult)}
+  <p class="note">
+    Passed, not passed and notes are private: initiates only see that it was recorded. Someone who
+    hasn't passed isn't ready.
+  </p>
+{/if}
 
 <label for="progress-filter">Show</label>
 <select id="progress-filter" bind:value={filter}>
@@ -122,18 +176,27 @@
       <thead>
         <tr>
           <th>Name</th>
+          <th>Status</th>
           <th>Dues</th>
           <th>Social</th>
           <th>Service</th>
           <th>Total</th>
           {#each columns as { name }}<th class="wrap">{name}</th>{/each}
-          <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        {#each shown as { person, totals, checklist, standing } (person.id)}
+        {#each shown as { person, totals, checklist, results, standing } (person.id)}
           <tr>
             <td>{person.name}{person.level === "graduate" ? " (grad)" : ""}</td>
+            <td class="status">
+              {#if standing.finished}
+                Finished
+              {:else if standing.ready}
+                Ready
+              {:else}
+                Needs {standing.missing.join(", ")}
+              {/if}
+            </td>
             <td>
               <input
                 type="checkbox"
@@ -153,6 +216,26 @@
               <td>
                 {#if !item}
                   <span class="muted">Not needed</span>
+                {:else if item.privateResult}
+                  {@const result = results[id]}
+                  <select
+                    aria-label={`${person.name}: ${item.name} result`}
+                    value={resultValue(result)}
+                    on:change={(e) => handleResult(person, item, result, e.currentTarget)}
+                  >
+                    <option value="">Not recorded</option>
+                    <option value="passed">Passed</option>
+                    <option value="notPassed">Not passed</option>
+                  </select>
+                  {#if result}
+                    <button
+                      class="link-button"
+                      title={result.note}
+                      on:click={() => handleNote(person, item, result)}
+                    >
+                      {result.note ? "Edit note" : "Add note"}
+                    </button>
+                  {/if}
                 {:else if !item.completion}
                   <button class="link-button" on:click={() => handleExcuse(person, item)}>
                     Tick off
@@ -171,15 +254,6 @@
                 {/if}
               </td>
             {/each}
-            <td class="status">
-              {#if standing.finished}
-                Finished
-              {:else if standing.ready}
-                Ready
-              {:else}
-                Needs {standing.missing.join(", ")}
-              {/if}
-            </td>
           </tr>
         {/each}
       </tbody>
@@ -188,6 +262,10 @@
 {/if}
 
 <style>
+  td select {
+    min-width: 160px;
+  }
+
   .status {
     min-width: 220px;
   }

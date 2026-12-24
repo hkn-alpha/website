@@ -11,10 +11,11 @@
   // Edited as a list, and saved keyed by ID
   let mandatory = Object.entries(draft.mandatory)
     .sort(([, a], [, b]) => a.order - b.order)
-    .map(([id, { name, levels, last, otherwisePoints }]) => ({
+    .map(([id, { name, levels, last, privateResult = false, otherwisePoints }]) => ({
       id,
       name,
       last,
+      privateResult,
       otherwisePoints,
       undergraduate: levels.includes("undergraduate"),
       graduate: levels.includes("graduate"),
@@ -27,6 +28,7 @@
         id: crypto.randomUUID().replace(/-/g, ""),
         name: "",
         last: false,
+        privateResult: false,
         otherwisePoints: null,
         undergraduate: true,
         graduate: true,
@@ -41,11 +43,12 @@
 
   const mandatoryById = (): Settings["mandatory"] =>
     Object.fromEntries(
-      mandatory.map(({ id, name, last, otherwisePoints, ...levels }, order) => [
+      mandatory.map(({ id, name, last, privateResult, otherwisePoints, ...levels }, order) => [
         id,
         {
           name: name.trim(),
           last,
+          privateResult,
           order,
           // An emptied number field gives undefined, which can't be saved
           otherwisePoints: otherwisePoints ?? null,
@@ -139,13 +142,14 @@
   <p class="note">
     "Points otherwise" is a suggestion for new events. It's for people who don't need the
     event, or have already done it. Mark the ceremony as last, so people can be ready for it.
+    Tick "Private result" for the interview, to record who passed. Only the admin sees results.
   </p>
   <div class="table-container">
     <table>
       <thead>
         <tr>
           <th>Name</th><th>Undergraduates</th><th>Graduates</th><th>Points otherwise</th>
-          <th>Last</th><th>Actions</th>
+          <th>Last</th><th>Private result</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -180,6 +184,13 @@
                 type="checkbox"
                 aria-label={`${item.name}: last`}
                 bind:checked={item.last}
+              />
+            </td>
+            <td>
+              <input
+                type="checkbox"
+                aria-label={`${item.name}: private result`}
+                bind:checked={item.privateResult}
               />
             </td>
             <td>

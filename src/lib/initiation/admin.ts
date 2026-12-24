@@ -27,6 +27,7 @@ import type {
   Initiate,
   MandatoryEvent,
   PointEvent,
+  Result,
   Settings,
 } from "./types";
 
@@ -58,8 +59,9 @@ export const DEFAULT_SETTINGS: Settings = {
       levels: ["undergraduate"],
     },
     generalMeeting: mandatoryEvent("General Meeting", 3, 1),
-    election: mandatoryEvent("HKN Election", 4),
-    ceremony: { ...mandatoryEvent("HKN Initiation Ceremony", 5), last: true },
+    interview: { ...mandatoryEvent("Interview", 4), privateResult: true },
+    election: mandatoryEvent("HKN Election", 5),
+    ceremony: { ...mandatoryEvent("HKN Initiation Ceremony", 6), last: true },
   },
 };
 
@@ -101,18 +103,60 @@ export async function removeExcuse(email: string, mandatoryId: string): Promise<
   await updateDoc(doc(db, "initiates", email), `completed.${mandatoryId}`, deleteField());
 }
 
+const resultRef = (mandatoryId: string, initiateId: string) =>
+  doc(db, "results", `${mandatoryId}_${initiateId}`);
+
+/**
+ * Records privately whether someone passed, such as their interview. Their own
+ * checklist is ticked off the same way for either result, so it doesn't reveal it.
+ */
+export async function saveResult(
+  { id: email, initiateId }: RosterEntry,
+  mandatoryId: string,
+  { passed, note }: Pick<Result, "passed" | "note">
+): Promise<void> {
+  const result: Result = { mandatoryId, initiateId, passed, note };
+  // A transaction, so that it can't replace a claim made at the same moment
+  await runTransaction(db, async (transaction) => {
+    const personRef = doc(db, "initiates", email);
+    const { completed } = (await transaction.get(personRef)).data() as Initiate;
+    transaction.set(resultRef(mandatoryId, initiateId), result);
+    if (!completed[mandatoryId]) {
+      transaction.update(personRef, `completed.${mandatoryId}`, {
+        reason: "Recorded by the board",
+      });
+    }
+  });
+}
+
+export async function removeResult(
+  { id: email, initiateId }: RosterEntry,
+  mandatoryId: string
+): Promise<void> {
+  await runTransaction(db, async (transaction) => {
+    const personRef = doc(db, "initiates", email);
+    const { completed } = (await transaction.get(personRef)).data() as Initiate;
+    const completion = completed[mandatoryId];
+    transaction.delete(resultRef(mandatoryId, initiateId));
+    if (completion && "reason" in completion) {
+      transaction.update(personRef, `completed.${mandatoryId}`, deleteField());
+    }
+  });
+}
+
 /** Removes someone's access and deletes everything recorded about them */
 export async function removePerson({ id: email, initiateId }: RosterEntry): Promise<void> {
   const belongsToThem = where("initiateId", "==", initiateId);
-  const [claims, adjustments] = await Promise.all([
-    getDocs(query(collection(db, "claims"), belongsToThem)),
-    getDocs(query(collection(db, "adjustments"), belongsToThem)),
-  ]);
+  const records = await Promise.all(
+    ["claims", "adjustments", "results"].map((name) =>
+      getDocs(query(collection(db, name), belongsToThem))
+    )
+  );
 
   const batch = writeBatch(db);
   batch.delete(doc(db, "initiates", email));
   batch.delete(doc(db, "leaderboard", initiateId));
-  for (const { ref } of [...claims.docs, ...adjustments.docs]) batch.delete(ref);
+  for (const { ref } of records.flatMap(({ docs }) => docs)) batch.delete(ref);
   await batch.commit();
 }
 

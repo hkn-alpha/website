@@ -27,15 +27,24 @@ async function loadAll<T>(name: string): Promise<WithId<T>[]> {
 }
 
 export async function loadSnapshot(): Promise<Snapshot> {
-  const [settings, roster, events, codes, claims, adjustments] = await Promise.all([
+  const [settings, roster, events, codes, claims, adjustments, results] = await Promise.all([
     getDocFromServer(settingsRef()),
     loadAll<Snapshot["roster"][number]>("initiates"),
     loadAll<Snapshot["events"][number]>("events"),
     loadAll<Snapshot["codes"][number]>("eventCodes"),
     loadAll<Snapshot["claims"][number]>("claims"),
     loadAll<Snapshot["adjustments"][number]>("adjustments"),
+    loadAll<Snapshot["results"][number]>("results"),
   ]);
-  return { settings: settings.data() as Settings, roster, events, codes, claims, adjustments };
+  return {
+    settings: settings.data() as Settings,
+    roster,
+    events,
+    codes,
+    claims,
+    adjustments,
+    results,
+  };
 }
 
 /**
@@ -76,6 +85,7 @@ const SEMESTER_COLLECTIONS = [
   "initiates",
   "claims",
   "adjustments",
+  "results",
   "leaderboard",
   "eventCodes",
   "events",
