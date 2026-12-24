@@ -12,7 +12,11 @@
       }
       gtag("js", new Date());
 
-      gtag("config", "G-XH92KSP2ZT");
+      // Links for choosing a password carry a one-time code in the address, which
+      // must not be sent to analytics
+      if (!new URLSearchParams(window.location.search).has("oobCode")) {
+        gtag("config", "G-XH92KSP2ZT");
+      }
     </script>
     <meta charset="UTF-8" />
     <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->

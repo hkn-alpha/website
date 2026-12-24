@@ -104,6 +104,30 @@ Paste the webhook when prompted. It is stored on Cloudflare and survives later d
 
 **Testing locally:** create `worker/.dev.vars` (gitignored) containing `DISCORD_WEBHOOK_URL="..."`, then run `npx wrangler dev` in `worker/` alongside `npm run dev`. In dev the form posts to `http://127.0.0.1:8787` automatically.
 
+## Initiate Accounts (in progress)
+
+Board members who run the admin page should read the [Admin Setup Manual](docs/admin-manual.pdf). Its source and update instructions are in `docs/admin-manual/manual.html`.
+
+Initiate accounts and point tracking use Firebase Authentication and Cloud Firestore. In development the site uses local emulators with made-up data, never the real project. You need Java 11 or newer.
+
+1. `npm run emulators` starts them (leave it running). The first run downloads the emulators.
+2. `npm run seed`, in a second terminal, resets them and fills them with test accounts, which it lists.
+3. `npm run dev` starts the site as usual.
+
+No real emails are sent. After signing up or resetting a password on the local site, run `npm run emails` to get the link that would have been emailed.
+
+You can browse the test data at `http://127.0.0.1:4000`. It disappears when you stop the emulators.
+
+Who can read and change what is decided in `firestore.rules`. After editing it, run `npm run test:rules`. It starts its own emulator, so stop `npm run emulators` first.
+
+Merging doesn't put new rules on the live site. Someone with access to the Firebase project does that with `npx firebase deploy --only firestore:rules`. If a change needs new rules, do this before merging it.
+
+This repo is public: never commit real names, emails, event codes or passwords, even for testing.
+
+### Removing old sign-in accounts
+
+Ending a semester on the admin page deletes everyone's data and access, but not their sign-in accounts (an email and a password). These can't open anything, so removing them is optional. It takes someone with access to the Firebase project: in the Firebase console, open Authentication > Users and delete them. **Keep the admin account.**
+
 ## Adding a New Page
 
 You shouldn't have to do this too often after the initial creation of the website: it's far better to add a section to an existing page, since it reduces the maintenance burden. You should also consider how often your new page would need to be updated: if it needs frequent updating, will that updating _really_ happen?

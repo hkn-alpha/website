@@ -1,9 +1,4 @@
 [[redirects]]
-    from = "/initiates"
-    to = "/"
-    status = 301
-
-[[redirects]]
     from = "/service"
     to = "/services"
     status = 301

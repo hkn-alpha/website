@@ -31,6 +31,9 @@
     <span class= "nav-link not-icon">
       <Link to="/howtojoin">Get Involved</Link>
     </span>
+    <span class="nav-link not-icon">
+      <Link to="/initiates">Initiates</Link>
+    </span>
     
     {#each links as NLink}
       <span
@@ -133,6 +136,17 @@
 
   .nav > #nav-check {
     display: none;
+  }
+
+  /* Tighter on tablets, so that every link fits */
+  @media only screen and (min-width: 601px) and (max-width: 850px) {
+    .nav > .nav-links {
+      font-size: 16px;
+      padding-right: 0;
+    }
+    .nav > .nav-links > .nav-link :global(a) {
+      padding: 0px 5px;
+    }
   }
 
   @media (max-width: 600px) {

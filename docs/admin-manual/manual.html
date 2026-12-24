@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!--
+  Source of docs/admin-manual.pdf. To update the PDF: edit this file, open it in Chrome,
+  choose Print > Save as PDF with "Background graphics" on, and replace the PDF.
+  This repo is public: use only made-up names, emails, codes and amounts.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HKN Website: Admin Setup Manual</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Schibsted+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: letter;
+        margin: 18mm 18mm 20mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: #1b2434;
+        font: 10.5pt/1.5 "Schibsted Grotesk", Arial, sans-serif;
+        margin: 0 auto;
+        max-width: 180mm;
+      }
+      h1,
+      h2 {
+        color: #0f2040;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 27pt;
+        margin: 0 0 4pt;
+      }
+      h2 {
+        border-bottom: 2.5pt solid #e84a27;
+        break-after: avoid;
+        font-size: 18pt;
+        margin: 0 0 9pt;
+        padding-bottom: 4pt;
+      }
+      h3 {
+        break-after: avoid;
+        color: #0f2040;
+        font-size: 12pt;
+        margin: 14pt 0 4pt;
+      }
+      p {
+        margin: 0 0 7pt;
+      }
+      section {
+        break-before: page;
+      }
+      ol,
+      ul {
+        margin: 0 0 8pt;
+        padding-left: 18pt;
+      }
+      li {
+        margin-bottom: 4pt;
+      }
+      table {
+        border-collapse: collapse;
+        break-inside: avoid;
+        font-size: 9.5pt;
+        margin: 4pt 0 10pt;
+        width: 100%;
+      }
+      th {
+        background: #0f2040;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+      }
+      th,
+      td {
+        border: 0.75pt solid #c3cad6;
+        padding: 4pt 6pt;
+        vertical-align: top;
+      }
+      .example {
+        font-size: 8pt;
+      }
+      figure {
+        break-inside: avoid;
+        margin: 8pt 0 12pt;
+        text-align: center;
+      }
+      img {
+        border-radius: 4pt;
+        max-width: 100%;
+      }
+      figcaption {
+        color: #55617a;
+        font-size: 9pt;
+        margin-top: 3pt;
+      }
+      .lead {
+        font-size: 12pt;
+      }
+      .note {
+        background: #fdf0ec;
+        border-left: 3pt solid #e84a27;
+        break-inside: avoid;
+        margin: 8pt 0 10pt;
+        padding: 7pt 10pt;
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+      .checklist li {
+        border-bottom: 0.75pt solid #c3cad6;
+        margin: 0;
+        padding: 6pt 0 6pt 22pt;
+        position: relative;
+      }
+      .checklist li::before {
+        border: 1.25pt solid #0f2040;
+        border-radius: 2pt;
+        content: "";
+        height: 10pt;
+        left: 2pt;
+        position: absolute;
+        top: 8.5pt;
+        width: 10pt;
+      }
+      .email {
+        border: 0.75pt solid #c3cad6;
+        break-inside: avoid;
+        padding: 9pt 12pt;
+      }
+      .email p:last-child {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Admin Setup Manual</h1>
+    <p class="lead">Preparing the HKN website for a new semester of initiates</p>
+    <p>
+      Initiates use the website to claim points, follow their mandatory events and see whether
+      their dues are paid. This manual is for the board member who runs the admin account. Follow
+      it before each semester starts, as soon as you have the initiate list. The last pages cover
+      ending a semester and fixing problems.
+    </p>
+
+    <h2 style="margin-top: 16pt">Checklist</h2>
+    <p>Do these in order. Events use the settings you save in step 2.</p>
+    <ul class="checklist">
+      <li><strong>Gather what you need.</strong> See the list below.</li>
+      <li><strong>Step 1. Sign in</strong> and check that last semester has been cleared.</li>
+      <li><strong>Step 2. Settings.</strong> Semester, dues, point minimums, mandatory events.</li>
+      <li><strong>Step 3. Events and tasks.</strong> Add everything planned so far.</li>
+      <li><strong>Step 4. Roster.</strong> Add this semester's initiates.</li>
+      <li><strong>Step 5. Test it</strong> with one board member.</li>
+      <li><strong>Step 6. Invite the initiates.</strong></li>
+    </ul>
+
+    <h3>What you need</h3>
+    <ul>
+      <li>The admin email and its HKN password</li>
+      <li>
+        The initiate list, with each person's full name, <strong>@illinois.edu</strong> email, and
+        whether they are an undergraduate or a graduate student
+      </li>
+      <li>The semester's events, with dates, times, categories and points</li>
+      <li>The dues amount and the last day to pay</li>
+      <li>Any changes to the point minimums or the mandatory events</li>
+    </ul>
+    <div class="note">
+      <strong>Keep this private.</strong> Never share the admin password or the full list of event
+      codes, and never put payment details such as a Venmo or Zelle account on the website.
+    </div>
+
+    <section>
+      <h2>Step 1. Sign in</h2>
+      <ol>
+        <li>Go to <strong>hkn.illinois.edu/admin</strong>. This page isn't in the site's menu.</li>
+        <li>Enter the admin email and its HKN password.</li>
+        <li>
+          If you don't have the password, choose "Forgot your password?". A link goes to the admin
+          email's inbox, so you need access to that inbox. Check its spam folder too.
+        </li>
+      </ol>
+      <p>
+        <strong>New to the role?</strong> Reset the password when you take over, so that the
+        previous board no longer has it.
+      </p>
+      <div class="note">
+        <strong>Check for last semester's data.</strong> Open "Roster" and "Events and tasks". Both
+        should be empty. If you see last semester's people or events, follow "Ending the semester"
+        near the end of this manual first. Otherwise old points will mix with new ones.
+      </div>
+
+      <h2 style="margin-top: 18pt">Step 2. Settings</h2>
+      <p>
+        Open <strong>Settings</strong>. The very first time the site is used, this page opens by
+        itself, and the other tabs appear once you save.
+      </p>
+      <figure>
+        <img src="settings-basics.png" alt="The first part of the Settings page" style="width: 50%" />
+        <figcaption>The amounts and dates in this manual are examples.</figcaption>
+      </figure>
+      <table>
+        <tr><th style="width: 26%">Setting</th><th>What to enter</th></tr>
+        <tr><td>Semester</td><td>For example, Spring 2027.</td></tr>
+        <tr>
+          <td>Accept claims</td>
+          <td>Leave this ticked. Unticking it pauses every claim at once.</td>
+        </tr>
+        <tr>
+          <td>Hours to claim points</td>
+          <td>
+            How long initiates have after an event ends. Normally 72. This only affects events you
+            add afterward.
+          </td>
+        </tr>
+        <tr>
+          <td>Dues in dollars</td>
+          <td>This semester's amount. Only signed-in initiates can see it.</td>
+        </tr>
+        <tr>
+          <td>Last day to pay dues</td>
+          <td>
+            In the past, about two weeks after Initiate Welcome. Anyone who hasn't paid is marked
+            overdue after this day, but keeps their access.
+          </td>
+        </tr>
+        <tr>
+          <td>Minimums</td>
+          <td>
+            The social, service and total points needed to be initiated. Flex points count only
+            toward the total. Try not to change these once the semester has started.
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">Mandatory events</h3>
+      <p>
+        Everyone ticked must attend these, and they give no points. Check that the list is right
+        for this semester.
+      </p>
+      <ul>
+        <li>
+          <strong>Points otherwise</strong> is for people who don't need the event, such as a
+          graduate student at the Olympics, or someone at their second General Meeting.
+        </li>
+        <li>
+          <strong>Last</strong> marks the Initiation Ceremony, so that people can show as ready
+          before it happens.
+        </li>
+        <li>
+          <strong>Private result</strong> is for the interview, which needs no event or code. You
+          record who passed in "Progress and dues", and only the admin sees it.
+        </li>
+      </ul>
+      <figure>
+        <img
+          src="settings-requirements.png"
+          alt="Point minimums and the list of mandatory events"
+          style="width: 88%"
+        />
+      </figure>
+      <p>Choose <strong>Save settings</strong> when you're done.</p>
+    </section>
+
+    <section>
+      <h2>Step 3. Events and tasks</h2>
+      <p>
+        An <strong>event</strong> has a start and end, and claims close by themselves. A
+        <strong>task</strong>, such as editing worksheets, stays open until you close it or its
+        deadline passes. You can add more of either at any time.
+      </p>
+      <h3>Add many at once</h3>
+      <ol>
+        <li>
+          In a spreadsheet, make these eight columns <strong>in this order</strong>:
+          <table>
+            <tr><th style="width: 18%">Column</th><th>What to enter</th></tr>
+            <tr><td>Name</td><td>Each name can be used only once. Number the General Meetings.</td></tr>
+            <tr><td>Type</td><td>event or task</td></tr>
+            <tr>
+              <td>Category</td>
+              <td>social, service or flex. Leave empty for a mandatory event with no points.</td>
+            </tr>
+            <tr>
+              <td>Points</td>
+              <td>
+                One number, or choices such as 1, 2, 3 if it depends on time spent. For a mandatory
+                event, enter only the points for people who don't need it, or leave empty.
+              </td>
+            </tr>
+            <tr>
+              <td>Start, End</td>
+              <td>Date with year, and time: 2/3/2027 6:00 PM. Optional for tasks.</td>
+            </tr>
+            <tr><td>Code</td><td>Leave empty to get a random code, which is harder to guess.</td></tr>
+            <tr>
+              <td>Counts as</td>
+              <td>For a mandatory event, its exact name from Settings. Otherwise leave empty.</td>
+            </tr>
+          </table>
+        </li>
+        <li>Select the rows, copy them, then choose <strong>Paste a list</strong> and paste.</li>
+        <li>
+          Check the preview. Rows marked "Problem" won't be saved, and the note says what to fix.
+        </li>
+        <li>Choose <strong>Save</strong>.</li>
+      </ol>
+      <p><strong>Example rows</strong></p>
+      <table class="example">
+        <tr>
+          <th>Name</th><th>Type</th><th>Category</th><th>Points</th><th>Start</th><th>End</th>
+          <th>Code</th><th>Counts as</th>
+        </tr>
+        <tr>
+          <td>Initiate Welcome</td><td>event</td><td></td><td></td><td>1/29/2027 5:00 PM</td>
+          <td>1/29/2027 6:00 PM</td><td></td><td>Initiate Welcome</td>
+        </tr>
+        <tr>
+          <td>General Meeting 1</td><td>event</td><td>social</td><td>1</td>
+          <td>2/3/2027 6:00 PM</td><td>2/3/2027 7:00 PM</td><td></td><td>General Meeting</td>
+        </tr>
+        <tr>
+          <td>Bowling Night</td><td>event</td><td>social</td><td>2</td><td>2/19/2027 7:00 PM</td>
+          <td>2/19/2027 9:00 PM</td><td></td><td></td>
+        </tr>
+        <tr>
+          <td>Worksheet Editing</td><td>task</td><td>service</td><td>1, 2, 3</td><td></td><td></td>
+          <td></td><td></td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <figure>
+        <img src="events-preview.png" alt="Preview of pasted events, one with a problem" style="width: 78%" />
+        <figcaption>The preview. ECE 110 Review is missing its end time, so it won't be saved.</figcaption>
+      </figure>
+      <h3>Add or change one</h3>
+      <p>
+        Choose <strong>Add one</strong>, or <strong>Edit</strong> next to an event. Set "Counts as"
+        correctly from the start: it can't be changed once someone has claimed the event.
+      </p>
+      <h3>Codes</h3>
+      <p>
+        The list shows each event's code. Initiates enter it to prove they attended, so share a code
+        only at its event, for example on the last slide. A code works from the event's start until
+        claims close.
+      </p>
+      <figure>
+        <img src="events-list.png" alt="The list of saved events with their codes" style="width: 74%" />
+        <figcaption>Saved events. These are example codes.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Step 4. Roster</h2>
+      <p>Only people on the roster can use the initiates page, so it must be complete.</p>
+      <ol>
+        <li>Open <strong>Roster</strong> and choose <strong>Paste a list</strong>.</li>
+        <li>
+          Copy the names, emails and levels from your spreadsheet and paste them. The level must say
+          undergraduate or graduate.
+        </li>
+        <li>Fix any row marked "Problem", then choose <strong>Save</strong>.</li>
+        <li>Check that the number of people on the roster matches your list.</li>
+      </ol>
+      <figure>
+        <img src="roster-preview.png" alt="Preview of a pasted roster, one with a problem" />
+        <figcaption>Grace's row has a personal email, so it won't be saved.</figcaption>
+      </figure>
+      <p>
+        <strong>Late additions:</strong> choose "Add one person", or paste the updated list again.
+        Pasting never removes anyone or changes their points.
+      </p>
+      <p>
+        <strong>Names</strong> appear on a leaderboard that every initiate can see, together with
+        total points. Use the name each person goes by.
+      </p>
+      <div class="note">
+        <strong>Be careful with Remove.</strong> It deletes the person's claims and points as well,
+        and can't be undone.
+      </div>
+
+      <h2 style="margin-top: 18pt">Step 5. Test it</h2>
+      <p>Ask a board member who isn't an initiate to try the site as one.</p>
+      <ol>
+        <li>Add them to the roster with their own @illinois.edu email.</li>
+        <li>
+          Have them go to <strong>hkn.illinois.edu/initiates</strong>, choose "First time here?
+          Create your account", and open the link they're emailed. It may be in their spam folder.
+        </li>
+        <li>
+          Check that they see the right dues, point minimums and mandatory events for their level.
+        </li>
+        <li>
+          Add a task called "Test" worth 1 point, and have them claim it with its code. Their total
+          should go up by 1.
+        </li>
+        <li>
+          <strong>Clean up:</strong> remove them from the roster, then delete the "Test" task. In
+          that order, because a task that someone has claimed can't be deleted.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Step 6. Invite the initiates</h2>
+      <p>Send this to everyone on the roster, at the email address the roster has for them.</p>
+      <div class="email">
+        <p><strong>Subject:</strong> Set up your HKN initiate account</p>
+        <p>Hi everyone,</p>
+        <p>
+          This semester you'll claim points and track your progress on the HKN website. Please set up
+          your account before Initiate Welcome:
+        </p>
+        <p>
+          1. Go to hkn.illinois.edu/initiates and choose "First time here? Create your account".<br />
+          2. Enter the @illinois.edu address that received this email.<br />
+          3. Open the link we email you and choose a password. Please don't reuse your university
+          password.<br />
+          4. Go back to hkn.illinois.edu/initiates and sign in.
+        </p>
+        <p>
+          <strong>The email will probably be in your spam or junk folder.</strong> It comes from
+          <span style="white-space: nowrap">noreply@hkn-alpha-4b8ff.firebaseapp.com</span> and says "reset your password", even though your
+          account is new. If it isn't there, check the Illinois quarantine at
+          go.illinois.edu/spamdigest.
+        </p>
+        <p>
+          After each event, enter the code you're given there to claim it. Claims close 72 hours
+          after the event ends. Your name and point total are visible to other initiates on the
+          leaderboard.
+        </p>
+        <p>To pay your dues, contact a board member or chair.</p>
+      </div>
+      <figure style="margin-top: 12pt">
+        <img src="initiate-home.png" alt="The page an initiate sees after signing in" style="width: 38%" />
+        <figcaption>What an undergraduate sees after signing in for the first time.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Ending the semester</h2>
+      <p>
+        Do this after the Initiation Ceremony, once every point and payment is settled. It saves
+        the semester's records as files, then deletes them from the website. Initiates lose access.
+      </p>
+      <ol>
+        <li>Open <strong>Semester</strong> and choose <strong>Start ending the semester</strong>. This pauses claims.</li>
+        <li>
+          Download all four files: the roster with final totals, claims, corrections, and events and
+          tasks.
+        </li>
+        <li>
+          Save them in the board's Drive and open each one. Check that the roster file lists
+          everyone and that its totals look right.
+        </li>
+        <li>Tick the box, type the semester's name, and choose <strong>Delete the semester</strong>.</li>
+      </ol>
+      <div class="note">
+        <strong>This can't be undone.</strong> Afterward, the four files are the only record. They
+        contain names, emails and points, so don't share them publicly.
+      </div>
+      <figure>
+        <img src="semester-end.png" alt="The Semester page, ready to delete" style="width: 82%" />
+        <figcaption>All three steps done. Until you delete, you can still cancel.</figcaption>
+      </figure>
+      <ul>
+        <li>
+          <strong>If you stop partway,</strong> claims stay paused. Choose Cancel, or tick "Accept
+          claims" in Settings, to open them again.
+        </li>
+        <li>
+          <strong>What stays:</strong> the point minimums, the mandatory events list and the dues
+          amount. Check them in Settings before the next semester.
+        </li>
+        <li>
+          <strong>To save a copy mid-semester,</strong> choose "Prepare the files" on the same page.
+          Nothing is paused or deleted.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>If something goes wrong</h2>
+      <table>
+        <tr><th style="width: 36%">Problem</th><th>What to do</th></tr>
+        <tr>
+          <td>An initiate sees "You're Not on the Roster"</td>
+          <td>
+            Compare the email on their screen with the roster. If the roster's is wrong, remove that
+            entry and add the person again, then have them choose "Check again".
+          </td>
+        </tr>
+        <tr>
+          <td>The account email doesn't arrive</td>
+          <td>
+            Have them check their spam or junk folder, then the Illinois quarantine at
+            go.illinois.edu/spamdigest. If it's in neither, check that they typed their address
+            correctly, then have them request another link. Only the newest link should be used.
+          </td>
+        </tr>
+        <tr>
+          <td>A code isn't accepted</td>
+          <td>
+            Check that they picked the right event and that it shows as "Open". To give people more
+            time, choose Edit and move "Claims close" later.
+          </td>
+        </tr>
+        <tr>
+          <td>Nobody can claim anything</td>
+          <td>Check that "Accept claims" is ticked in Settings.</td>
+        </tr>
+        <tr>
+          <td>An event has the wrong points</td>
+          <td>
+            Edit the event. If it has a single point value, everyone who already claimed it is
+            updated too.
+          </td>
+        </tr>
+        <tr>
+          <td>An event was added by mistake</td>
+          <td>
+            Delete it. If someone has already claimed it, remove their claim in "Claims" first, or
+            choose Close instead.
+          </td>
+        </tr>
+        <tr>
+          <td>Someone claimed too many or too few points</td>
+          <td>
+            In "Claims", choose Correct next to the claim. Enter the difference, such as -1, and the
+            reason, which the initiate will see. "Self-reported claims" lists the ones where people
+            chose their own points.
+          </td>
+        </tr>
+        <tr>
+          <td>Someone claimed an event they didn't attend</td>
+          <td>
+            In "Claims", choose Remove next to the claim. They can claim it again while the event is
+            open.
+          </td>
+        </tr>
+        <tr>
+          <td>A leaderboard total looks wrong</td>
+          <td>In "Semester", choose "Recalculate totals". It's safe to use at any time.</td>
+        </tr>
+        <tr>
+          <td>Someone missed a mandatory event for a good reason</td>
+          <td>
+            In "Progress and dues", choose "Tick off" next to their name and enter the reason.
+          </td>
+        </tr>
+        <tr>
+          <td>Someone finished their interview</td>
+          <td>
+            In "Progress and dues", choose "Passed" or "Not passed" next to their name. You can add
+            a note. Initiates only see that the interview was recorded, so tell them the result
+            yourself.
+          </td>
+        </tr>
+        <tr>
+          <td>Someone paid their dues</td>
+          <td>In "Progress and dues", tick the Dues box next to their name. It saves right away.</td>
+        </tr>
+        <tr>
+          <td>You're locked out of the admin page</td>
+          <td>
+            Use "Forgot your password?". If the page says "Admins Only", you're signed in with a
+            different account. If neither helps, contact the website team.
+          </td>
+        </tr>
+      </table>
+    </section>
+  </body>
+</html>
