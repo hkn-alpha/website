@@ -56,7 +56,20 @@
 {#if linkSent}
   <p role="status">
     We sent a link to <strong>{email.trim()}</strong>. Open it to choose your HKN
-    password. If it doesn't arrive within a few minutes, check your spam folder.
+    password, then come back here to sign in.
+  </p>
+  <!-- Firebase's own email is used for both, and it only mentions resetting -->
+  {#if mode === "signUp"}
+    <p>The email says "reset your password", even though your account is new.</p>
+  {/if}
+  <p>
+    <strong>Can't find it?</strong> Check your spam or junk folder first.
+    {#if isIllinoisEmail(email)}
+      Illinois also holds some emails in a
+      <a href="https://go.illinois.edu/spamdigest" target="_blank" rel="noreferrer">
+        separate quarantine</a
+      >.
+    {/if}
   </p>
   <div class="form-links">
     <button class="link-button" on:click={() => switchTo(mode)}>
