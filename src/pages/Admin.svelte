@@ -18,6 +18,12 @@
       <h1>Something Went Wrong</h1>
       <p role="alert">We couldn't load your account. Please check your connection.</p>
       <button class="primary-button" on:click={refreshSession}>Try again</button>
+    {:else if $session.status === "unverified"}
+      <h1>Verify Your Email</h1>
+      <p>
+        We haven't confirmed that <strong>{$session.email}</strong> is yours yet. Sign out,
+        then choose "Forgot your password?" and open the link we email you.
+      </p>
     {:else}
       <h1>Admins Only</h1>
       <p>
