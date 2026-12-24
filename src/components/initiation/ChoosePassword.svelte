@@ -10,7 +10,12 @@
   /** Called when the person is signed in, or gives up on an expired link */
   export let onDone: () => void;
 
-  const MIN_LENGTH = 8;
+  // Keep these the same as the password policy in the Firebase console, under
+  // Authentication > Settings, which is what enforces them
+  const REQUIREMENTS =
+    "at least 8 characters, with an uppercase letter, a lowercase letter and a number";
+  const meetsRequirements = (value: string) =>
+    value.length >= 8 && [/[A-Z]/, /[a-z]/, /[0-9]/].every((pattern) => pattern.test(value));
 
   let password = "";
   let confirmation = "";
@@ -21,8 +26,8 @@
 
   async function handleSubmit(email: string) {
     errorMessage = "";
-    if (password.length < MIN_LENGTH) {
-      errorMessage = `Please use at least ${MIN_LENGTH} characters.`;
+    if (!meetsRequirements(password)) {
+      errorMessage = `Please use ${REQUIREMENTS}.`;
       return;
     }
     if (password !== confirmation) {
@@ -62,7 +67,7 @@
       required
       bind:value={password}
     />
-    <p class="note">At least {MIN_LENGTH} characters.</p>
+    <p class="note">Use {REQUIREMENTS}.</p>
     <label for="confirm-password">Type it again</label>
     <input
       id="confirm-password"

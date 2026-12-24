@@ -120,6 +120,8 @@ You can browse the test data at `http://127.0.0.1:4000`. It disappears when you 
 
 Who can read and change what is decided in `firestore.rules`. After editing it, run `npm run test:rules`. It starts its own emulator, so stop `npm run emulators` first.
 
+Merging doesn't put new rules on the live site. Someone with access to the Firebase project does that with `npx firebase deploy --only firestore:rules`. If a change needs new rules, do this before merging it.
+
 This repo is public: never commit real names, emails, event codes or passwords, even for testing.
 
 ### Removing old sign-in accounts

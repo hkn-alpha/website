@@ -11,19 +11,16 @@ const LOCAL_CONFIG: FirebaseOptions = {
 };
 
 // Public by design: firestore.rules is what protects the data, not this config.
-// apiKey and appId come from the Firebase console, under Project settings.
+// It comes from the Firebase console, under Project settings. Analytics is left out on
+// purpose, so that initiates aren't tracked.
 const LIVE_CONFIG: FirebaseOptions = {
-  projectId: "hkn-alpha",
-  authDomain: "hkn-alpha.firebaseapp.com",
-  apiKey: "",
-  appId: "",
+  projectId: "hkn-alpha-4b8ff",
+  authDomain: "hkn-alpha-4b8ff.firebaseapp.com",
+  apiKey: "AIzaSyDGxCiQFWBRqYLukVgudBje4SVgDqcseG0",
+  appId: "1:299259523937:web:4ca9eadf8add688f384b20",
 };
 
 const useEmulators = import.meta.env.DEV;
-
-if (!useEmulators && !LIVE_CONFIG.apiKey) {
-  throw new Error("The live Firebase config is missing from src/lib/firebase.ts");
-}
 
 const app = initializeApp(useEmulators ? LOCAL_CONFIG : LIVE_CONFIG);
 
